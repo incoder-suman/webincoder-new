@@ -22,19 +22,6 @@
         });
     }
 
-    // Lazy-loaded images change the page height when they arrive;
-    // recalculate scroll animation positions when that happens.
-    if (typeof ScrollTrigger !== "undefined") {
-        let refreshTimer;
-        document.querySelectorAll('img[loading="lazy"]').forEach(function (img) {
-            if (img.complete) return;
-            img.addEventListener("load", function () {
-                clearTimeout(refreshTimer);
-                refreshTimer = setTimeout(function () { ScrollTrigger.refresh(); }, 200);
-            }, { once: true });
-        });
-    }
-
 	 /* ================================
        Text Anim Js Start
     ================================ */

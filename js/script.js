@@ -44,7 +44,7 @@ var THEMEMASCOT = {};
 
 	// Preloader js
 	// Hide the preloader as soon as the page has loaded, or after at most
-	// 1.5s once the HTML is ready, so slow images never hold the page hostage.
+	// 4s once the HTML is ready, so a slow connection never blocks the page.
 	(function () {
 		var done = false;
 		function hidePreloader() {
@@ -59,7 +59,7 @@ var THEMEMASCOT = {};
 		}
 		$(window).on("load", hidePreloader);
 		$(function () {
-			setTimeout(hidePreloader, 1500);
+			setTimeout(hidePreloader, 4000);
 		});
 	})();
 	
