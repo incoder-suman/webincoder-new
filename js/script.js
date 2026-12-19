@@ -43,28 +43,25 @@ var THEMEMASCOT = {};
 	//   };
 
 	// Preloader js
-	$(window).on("load", function () {
-		const Preloader = $(".preloader");
-		function initAnimations() {
-			if (typeof wowController === "function") {
-				wowController();
-			}
-			if (typeof gsapController === "function") {
-				gsapController();
-			}
-		}
-		if (Preloader.length) {
+	// Hide the preloader as soon as the page has loaded, or after at most
+	// 1.5s once the HTML is ready, so slow images never hold the page hostage.
+	(function () {
+		var done = false;
+		function hidePreloader() {
+			if (done) return;
+			done = true;
+			const Preloader = $(".preloader");
+			if (!Preloader.length) return;
+			Preloader.removeClass("is-loading").addClass("is-loaded");
 			setTimeout(function () {
-				Preloader.removeClass("is-loading").addClass("is-loaded");
-				setTimeout(function () {
-					Preloader.fadeOut(400);
-					initAnimations();
-				}, 700);
-			}, 2000);
-		} else {
-			initAnimations();
+				Preloader.fadeOut(400);
+			}, 700);
 		}
-	});
+		$(window).on("load", hidePreloader);
+		$(function () {
+			setTimeout(hidePreloader, 1500);
+		});
+	})();
 	
 	
 
